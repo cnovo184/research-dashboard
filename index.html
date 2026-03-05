@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts: Geometric Sans for headings, Monospace for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-anim"></div>
+    <div class="scanlines"></div>
+
+    <div class="layout-wrapper">
+        <!-- Sidebar Navigation Dropdown -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <div class="sidebar-header">
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+                <span class="logo-text">R-CMD</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#overview" class="nav-link active" data-target="overview">Overview</a>
+                <a href="#library" class="nav-link" data-target="library">Library</a>
+                <a href="#weekly-plan" class="nav-link" data-target="weekly-plan">Weekly Plan</a>
+                <a href="#prompt-log" class="nav-link" data-target="prompt-log">Prompt Log</a>
+                <a href="#experiments" class="nav-link" data-target="experiments">Experiments</a>
+                <a href="#links" class="nav-link" data-target="links">Links</a>
+            </nav>
+            <div style="padding: 15px; margin-top: auto; display: flex; flex-direction: column; gap: 10px;"
+                class="nav-menu">
+                <button class="btn glow-btn" id="btn-export" style="font-size: 0.7rem; padding: 8px;">Export
+                    JSON</button>
+                <button class="btn glow-btn" id="btn-import-trigger" style="font-size: 0.7rem; padding: 8px;">Import
+                    JSON</button>
+                <input type="file" id="import-file" style="display: none;" accept=".json" />
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+
+            <!-- Section: Overview -->
+            <section id="overview" class="section-panel active-section">
+                <div class="section-header">
+                    <h2>Project Overview</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="card-grid">
+                    <div class="card field-group">
+                        <label>Focus</label>
+                        <div class="editable-field" contenteditable="true" data-path="overview.focus"></div>
+                    </div>
+                    <div class="card field-group">
+                        <label>Research Question</label>
+                        <div class="editable-field" contenteditable="true" data-path="overview.researchQuestion"></div>
+                    </div>
+                    <div class="card field-group">
+                        <label>Goals</label>
+                        <div class="editable-field" contenteditable="true" data-path="overview.goals"></div>
+                    </div>
+                    <div class="card field-group">
+                        <label>Key Themes (Tags)</label>
+                        <div class="editable-field" contenteditable="true" data-path="overview.keyThemes"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Library -->
+            <section id="library" class="section-panel">
+                <div class="section-header">
+                    <h2>Reading Library</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="controls-bar card">
+                    <input type="text" id="lib-search" placeholder="Search by title..." />
+                    <input type="text" id="lib-filter" placeholder="Filter by tag..." />
+                    <button class="btn glow-btn" id="btn-add-library">+ Add Source</button>
+                </div>
+                <div class="table-container card">
+                    <table id="library-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Link</th>
+                                <th>Tags</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="library-tbody">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Weekly Plan -->
+            <section id="weekly-plan" class="section-panel">
+                <div class="section-header">
+                    <h2>Weekly Plan (W5 - W11)</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="controls-bar card">
+                    <button class="btn glow-btn" id="btn-add-milestone">+ Add Milestone</button>
+                </div>
+                <div class="kanban-board">
+
+                    <div class="kanban-column card" id="col-upcoming" data-status="Upcoming">
+                        <div class="column-header">Upcoming</div>
+                        <div class="kanban-zone" data-zone="Upcoming"></div>
+                    </div>
+
+                    <div class="kanban-column card" id="col-in-progress" data-status="In Progress">
+                        <div class="column-header">In Progress</div>
+                        <div class="kanban-zone" data-zone="In Progress"></div>
+                    </div>
+
+                    <div class="kanban-column card" id="col-completed" data-status="Completed">
+                        <div class="column-header">Completed</div>
+                        <div class="kanban-zone" data-zone="Completed"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section: Prompt Log -->
+            <section id="prompt-log" class="section-panel">
+                <div class="section-header">
+                    <h2>Prompt Log</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="controls-bar card">
+                    <button class="btn glow-btn" id="btn-add-prompt">+ Add Prompt</button>
+                </div>
+                <div class="prompt-list" id="prompt-list-container">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Section: Experiments -->
+            <section id="experiments" class="section-panel">
+                <div class="section-header">
+                    <h2>Experiment Log</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="controls-bar card">
+                    <button class="btn glow-btn" id="btn-add-experiment">+ Add Experiment</button>
+                </div>
+                <div class="experiment-grid" id="experiment-grid-container">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Section: Links -->
+            <section id="links" class="section-panel">
+                <div class="section-header">
+                    <h2>Links Panel</h2>
+                    <div class="glow-line"></div>
+                </div>
+                <div class="controls-bar card">
+                    <button class="btn glow-btn" id="btn-add-link">+ Add Link</button>
+                </div>
+                <div class="links-grid" id="links-grid-container">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
